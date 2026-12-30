@@ -27,7 +27,7 @@ const jsonRes = (obj, status = 200) => new Response(JSON.stringify(obj), { statu
 
 globalThis.fetch = async (url, init = {}) => {
   const u = String(url);
-  if (u.startsWith("https://api.telegram.org/bot")) {
+  if (u.startsWith("https://api.telegram.org/")) {
     if (u.includes("/file/bot")) return new Response(fileBytes, { status: 200 });
     const method = u.split("/").pop();
     let body = null;
