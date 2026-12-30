@@ -1,0 +1,10 @@
+{
+  "name": "rafiq-quran-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "بوت رفيق القرآن — Cloudflare Worker + D1 (منقول من Python/FastAPI)",
+  "scripts": {
+    "test": "node tests/test_logic.mjs && node tests/test_worker.mjs"
+  }
+}
