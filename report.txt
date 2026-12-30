@@ -1,6 +1,9 @@
 status: failure
 node: v22.24.0
 
+=== out_parse.txt ===
+Unexpected token (worker.js 1413:57)
+
 === out_logic.txt ===
 file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/worker.js:1413
         if (c.CRON_KEY && key !== c.CRON_KEY) return json
