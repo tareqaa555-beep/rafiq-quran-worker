@@ -1,4 +1,4 @@
-status: failure
+status: success
 node: v22.24.0
 
 === out_parse.txt ===
@@ -16,7 +16,7 @@ ok - menus build
 ok - dates (Aden UTC+3)
 
 All 8 logic test groups passed.
-(node:2655) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:2190) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 === out_parity.txt ===
@@ -42,23 +42,44 @@ ok - t:end ينهي التسميع ويضيف 15 نقطة لكل آية ناجح
 ok - f:day يجلب التفسير ويخزنه في tafsir ثم يستخدم الكاش
 ok - معنى كلمة عبر Gemini (gemini-3.1-flash-lite)
 ok - غياب GEMINI_API_KEY يرجع رسالة العذر
-download_file failed: Error: unexpected fetch: https://api.telegram.org/file/bot123456:TESTTOKEN/voice/file_1.oga
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
+ok - تسميع صوتي: getFile + تنزيل الملف + Gemini JSON (92/100)
+ok - تسميع صوتي: score=-1 رسالة واضحة
+ok - تسميع صوتي: رسوب 50 يضيف للمراجعة مع الكلمات الخاطئة
+gemini gemini-3.1-flash-lite 500 {"error":{"message":"mock failure"}}
+gemini gemini-2.5-flash 500 {"error":{"message":"mock failure"}}
+ok - فشل Gemini: fallback إلى gemini-2.5-flash ثم رسالة العذر
+ok - t:end بعد الصوتي: +15 نقطة (المجموع 55)
+ok - الختمة: اختيار 30 يوماً، تذكير، تسجيل القراءة، البرنامج
+ok - p:me: النقاط والسلسلة والحفظ والمراجعة ولوحة الصدارة
+ok - s:menu يعرض الإعدادات
+ok - s:surah + اسم السورة: الكهف تبدأ من الآية 2141
+ok - surah: اسم غير موجود ثم رقم 36 (يس 3706)
+ok - الأوامر /menu /help /id /start و m:menu
+ok - صوت خارج التسميع ونص عادي يرجعان للقائمة
+ok - h:new + اسم الحلقة: إنشاء برمز 6 أحرف ورابط دعوة
+ok - الانضمام برابط h_، تحديث القائمة، إشعار صاحب الحلقة، ومنع التكرار
+ok - h:link يعيد رابط الدعوة
+ok - /cron?what=weekly: تقرير أسبوعي لكل عضو مع الأكثر اجتهاداً
+ok - h:leave ثم h:join برمز (خاطئ ثم صحيح بأحرف صغيرة)
+ok - w:surah يعيد ضبط بداية الورد
+ok - cron_minute يرسل تذكير الورد وتذكير الختمة في وقتهما
+ok - scheduled handler يعمل بلا أخطاء (لا تذكيرات الآن)
+ok - /cron?what=setup: getMe + setMyCommands + setWebhook
+TG_DRY sendMessage {"chat_id":1003,"text":"🕌 <b>رفيق القرآن</b>\nخويّك في حفظ كتاب الله وتلاوته.\n\n• 📖 <b>ورد اليوم</b>: آيات قليلة تحفظها كل يوم مع صوت القارئ.\n• 🎯 <b>تسميع</b>: أرسل تلاوتك صوتاً ونصححها لك.\n• 💡 <b>تفسير وتدبر</b>: معنى آية اليوم والتفسير الميسر.\n• 🕋 <b>ختمة</b>: جدول 30 أو 60 يوماً.\n• 🏆 <b>نقاط</b> وسلسلة أيام ولوحة صدارة.\n• 👥 <b>حلقة</b>: اجتمعوا معاً وتصلكم تقارير التقدم.\n\nابدأ بوردك اليومي من 📖 <b>ورد اليوم</b>.","parse_mode":"HTML","disable_web_page_preview":true,"reply_marku
+ok - TG_DRY=1 لا يرسل أي طلب لتلغرام
 
-AssertionError [ERR_ASSERTION]: The input did not match the regular expression /✅ <b>أحسنت!<\/b> تسميعك صحيح \(92 من 100\)/. Input:
+All 41 worker test groups passed.
+(node:2209) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
 
-'ما وصلني التسجيل، أعد إرساله.'
+=== out_wrangler.txt ===
 
-    at file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/tests/test_worker.mjs:359:10 {
-  generatedMessage: true,
-  code: 'ERR_ASSERTION',
-  actual: 'ما وصلني التسجيل، أعد إرساله.',
-  expected: /✅ <b>أحسنت!<\/b> تسميعك صحيح \(92 من 100\)/,
-  operator: 'match',
-  diff: 'simple'
-}
+ ⛅️ wrangler 4.177.0
+────────────────────
+Total Upload: 85.41 KiB / gzip: 19.66 KiB
+Your Worker has access to the following bindings:
+Binding                Resource         
+env.DB (rafiq-db)      D1 Database      
 
-Node.js v22.24.0
+--dry-run: exiting now.
 
