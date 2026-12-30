@@ -1410,4 +1410,51 @@ export default {
       if (request.method === "GET" && path === "/cron") {
         const c = cfg(env);
         const key = url.searchParams.get("key") || "";
-        if (c.CRON_KEY && key !== c.CRON_KEY) return json
+        if (c.CRON_KEY && key !== c.CRON_KEY) return jsonResponse({ ok: false }, 403);
+        const what = url.searchParams.get("what") || "minute";
+        if (what === "weekly") {
+          const n = await weeklyHalaqaReports(env, true);
+          return jsonResponse({ ok: true, sent: n });
+        }
+        if (what === "setup") {
+          const me = await tgGetMe(env);
+          const uname = ((me || {}).result || {}).username;
+          await tgSetCommands(env, COMMANDS);
+          const hook = `${url.origin}/telegram/webhook`;
+          const rw = await tgSetWebhook(env, hook, c.WEBHOOK_SECRET);
+          return jsonResponse({ ok: true, username: uname || c.BOT_USERNAME, webhook: hook, setWebhook: rw });
+        }
+        await cronMinute(env);
+        return jsonResponse({ ok: true });
+      }
+      if (request.method === "POST" && path === "/telegram/webhook") {
+        const c = cfg(env);
+        if (c.WEBHOOK_SECRET) {
+          const got = request.headers.get("x-telegram-bot-api-secret-token") || "";
+          if (got !== c.WEBHOOK_SECRET) return jsonResponse({ ok: false, error: "forbidden" }, 403);
+        }
+        let upd;
+        try { upd = await request.json(); } catch (e) { return jsonResponse({ ok: false }, 400); }
+        if (ctx && ctx.waitUntil) ctx.waitUntil(handleUpdate(env, upd));
+        else await handleUpdate(env, upd);
+        return jsonResponse({ ok: true });
+      }
+      return new Response("Not Found", { status: 404 });
+    } catch (e) {
+      console.error("fetch error", String(e && e.stack || e));
+      return jsonResponse({ ok: false, error: String(e) }, 500);
+    }
+  },
+
+  async scheduled(event, env, ctx) {
+    try {
+      await cronMinute(env);
+      await weeklyHalaqaReports(env, false);
+    } catch (e) {
+      console.error("scheduled failed", String(e && e.stack || e));
+    }
+  },
+
+  // للاختبارات المحلية فقط
+  __test: { similarity, words, normalize, shortSurah, surahStartByName, khatmaPages, juzOfPage, firstAyahOfSurah, rangeOf, addWeak, dropWeak, mainKb, dayKb, mainText, ayahOfDay, today, currentHm, weekday, weekStart, khatmaPlanText: null },
+};
