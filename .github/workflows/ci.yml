@@ -1,0 +1,53 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Versions
+        run: node -v && python3 --version && npx --version
+      - name: Logic tests (quran data + node:sqlite)
+        run: |
+          set -o pipefail
+          node tests/test_logic.mjs 2>&1 | tee out_logic.txt
+      - name: Python parity (difflib + toordinal)
+        run: |
+          set -o pipefail
+          python3 tests/parity.py > /tmp/py.json
+          node tests/parity.mjs /tmp/py.json 2>&1 | tee out_parity.txt
+      - name: Worker end-to-end tests
+        run: |
+          set -o pipefail
+          node tests/test_worker.mjs 2>&1 | tee out_worker.txt
+      - name: Wrangler deploy dry-run (bundle check)
+        run: |
+          set -o pipefail
+          WRANGLER_SEND_METRICS=false npx --yes wrangler@4 deploy --dry-run --outdir dist 2>&1 | tee out_wrangler.txt
+      - name: Publish report
+        if: always()
+        run: |
+          {
+            echo "status: ${{ job.status }}"
+            echo "node: $(node -v)"
+            echo
+            for f in out_logic.txt out_parity.txt out_worker.txt out_wrangler.txt; do
+              if [ -f "$f" ]; then echo "=== $f ==="; cat "$f"; echo; fi
+            done
+          } > report.txt
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add report.txt || true
+          git commit -m "ci report [skip ci]" || true
+          git push || true
