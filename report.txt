@@ -16,7 +16,7 @@ ok - menus build
 ok - dates (Aden UTC+3)
 
 All 8 logic test groups passed.
-(node:2399) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:2655) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 === out_parity.txt ===
@@ -37,18 +37,26 @@ ok - t:show يعرض الآية كاملة
 ok - t:fill ثم إجابة صحيحة
 ok - t:fill ثم إجابة خاطئة تضاف لقائمة المراجعة
 ok - التسميع الكتابي: خطأ يضيف للمراجعة وصحيح يزيلها (100/100)
+ok - t:next ينتقل للآية التالية
+ok - t:end ينهي التسميع ويضيف 15 نقطة لكل آية ناجحة
+ok - f:day يجلب التفسير ويخزنه في tafsir ثم يستخدم الكاش
+ok - معنى كلمة عبر Gemini (gemini-3.1-flash-lite)
+ok - غياب GEMINI_API_KEY يرجع رسالة العذر
+download_file failed: Error: unexpected fetch: https://api.telegram.org/file/bot123456:TESTTOKEN/voice/file_1.oga
 node:internal/modules/run_main:123
     triggerUncaughtException(
     ^
 
-AssertionError [ERR_ASSERTION]: expected editMessageText
-    at lastEdit (file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/tests/test_worker.mjs:112:49)
-    at file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/tests/test_worker.mjs:290:13 {
-  generatedMessage: false,
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /✅ <b>أحسنت!<\/b> تسميعك صحيح \(92 من 100\)/. Input:
+
+'ما وصلني التسجيل، أعد إرساله.'
+
+    at file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/tests/test_worker.mjs:359:10 {
+  generatedMessage: true,
   code: 'ERR_ASSERTION',
-  actual: false,
-  expected: true,
-  operator: '==',
+  actual: 'ما وصلني التسجيل، أعد إرساله.',
+  expected: /✅ <b>أحسنت!<\/b> تسميعك صحيح \(92 من 100\)/,
+  operator: 'match',
   diff: 'simple'
 }
 
