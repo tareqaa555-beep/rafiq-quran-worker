@@ -2,24 +2,59 @@ status: failure
 node: v22.24.0
 
 === out_parse.txt ===
-tokenize ok, tokens: 15196
-parse error: Unexpected token (1413:57) {"line":1413,"column":57} raisedAt 60345
-context: "/cron\") {\n        const c = cfg(env);\n        const key = url.searchParams.get(\"key\") || \"\";\n        if (c.CRON_KEY && key !== c.CRON_KEY) return json"
+tokenize ok, tokens: 15668
+parse ok
 
 === out_logic.txt ===
-file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/worker.js:1413
-        if (c.CRON_KEY && key !== c.CRON_KEY) return json
-                                                         
+ok - quran data (6236 ayah, 114 surah)
+ok - refs and surahs
+ok - range_of
+ok - khatma pages + juz
+ok - normalize + similarity
+ok - weak list
+ok - menus build
+ok - dates (Aden UTC+3)
 
-SyntaxError: Unexpected end of input
-    at compileSourceTextModule (node:internal/modules/esm/utils:346:16)
-    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:110:18)
-    at #translate (node:internal/modules/esm/loader:559:20)
-    at afterLoad (node:internal/modules/esm/loader:612:29)
-    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:617:12)
-    at #createModuleJob (node:internal/modules/esm/loader:640:36)
-    at #getJobFromResolveResult (node:internal/modules/esm/loader:353:34)
-    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:321:41)
+All 8 logic test groups passed.
+(node:2379) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== out_parity.txt ===
+parity OK: 9 ratios, 5 dates
+
+=== out_worker.txt ===
+ok - GET /health و /cron (403/200) و / و 404
+ok - الويبهوك: سر خاطئ 403 و JSON غير صالح 400
+ok - /start يرحب ويسجّل المستخدم
+ok - w:day: شاشة أول مرة (onboarding)
+ok - w:pd:5 يحفظ عدد الآيات ويسأل عن التذكير
+ok - w:rem:06:00 يحفظ التذكير ويعرض ورد اليوم (5 آيات)
+ok - w:done يسجّل الحفظ والنقاط والسلسلة
+ok - w:done ثانية: لا يكرر التسجيل
+ok - w:audio يرسل 5 تلاوات بروابط islamic.network
+ok - t:0 يبدأ التسميع على آيات الورد
+ok - t:show يعرض الآية كاملة
+ok - t:fill ثم إجابة صحيحة
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /🎯 سمّعها بصوتك/. Input:
+
+'❌ ليست هي. الصحيح: ﴿ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ﴾\n' +
+  '\n' +
+  'اقرأها مرة ثانية وجرّب تسميعها بصوتك 🎙️'
+
+    at file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/tests/test_worker.mjs:267:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '❌ ليست هي. الصحيح: ﴿ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ﴾\n' +
+    '\n' +
+    'اقرأها مرة ثانية وجرّب تسميعها بصوتك 🎙️',
+  expected: /🎯 سمّعها بصوتك/,
+  operator: 'match',
+  diff: 'simple'
+}
 
 Node.js v22.24.0
 
