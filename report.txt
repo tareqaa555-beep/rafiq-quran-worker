@@ -2,7 +2,9 @@ status: failure
 node: v22.24.0
 
 === out_parse.txt ===
-Unexpected token (worker.js 1413:57)
+tokenize ok, tokens: 15196
+parse error: Unexpected token (1413:57) {"line":1413,"column":57} raisedAt 60345
+context: "/cron\") {\n        const c = cfg(env);\n        const key = url.searchParams.get(\"key\") || \"\";\n        if (c.CRON_KEY && key !== c.CRON_KEY) return json"
 
 === out_logic.txt ===
 file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/worker.js:1413
