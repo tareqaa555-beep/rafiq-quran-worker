@@ -287,7 +287,7 @@ const ok = (name) => { checks++; console.log("ok -", name); };
 }
 {
   await sendUpdate(cbUpdate(1001, "t:next"));
-  const e = lastEdit();
+  const e = lastSend();
   assert.match(e.text, /🎯 <b>تسميع<\/b> \(2 من 5\)/);
   assert.match(e.text, /سورة الفاتحة — آية 7/);
   ok("t:next ينتقل للآية التالية");
