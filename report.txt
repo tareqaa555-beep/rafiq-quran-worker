@@ -16,7 +16,7 @@ ok - menus build
 ok - dates (Aden UTC+3)
 
 All 8 logic test groups passed.
-(node:2379) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:2399) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 === out_parity.txt ===
@@ -35,24 +35,20 @@ ok - w:audio يرسل 5 تلاوات بروابط islamic.network
 ok - t:0 يبدأ التسميع على آيات الورد
 ok - t:show يعرض الآية كاملة
 ok - t:fill ثم إجابة صحيحة
+ok - t:fill ثم إجابة خاطئة تضاف لقائمة المراجعة
+ok - التسميع الكتابي: خطأ يضيف للمراجعة وصحيح يزيلها (100/100)
 node:internal/modules/run_main:123
     triggerUncaughtException(
     ^
 
-AssertionError [ERR_ASSERTION]: The input did not match the regular expression /🎯 سمّعها بصوتك/. Input:
-
-'❌ ليست هي. الصحيح: ﴿ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ﴾\n' +
-  '\n' +
-  'اقرأها مرة ثانية وجرّب تسميعها بصوتك 🎙️'
-
-    at file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/tests/test_worker.mjs:267:10 {
-  generatedMessage: true,
+AssertionError [ERR_ASSERTION]: expected editMessageText
+    at lastEdit (file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/tests/test_worker.mjs:112:49)
+    at file:///home/runner/work/rafiq-quran-worker/rafiq-quran-worker/tests/test_worker.mjs:290:13 {
+  generatedMessage: false,
   code: 'ERR_ASSERTION',
-  actual: '❌ ليست هي. الصحيح: ﴿ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ﴾\n' +
-    '\n' +
-    'اقرأها مرة ثانية وجرّب تسميعها بصوتك 🎙️',
-  expected: /🎯 سمّعها بصوتك/,
-  operator: 'match',
+  actual: false,
+  expected: true,
+  operator: '==',
   diff: 'simple'
 }
 
