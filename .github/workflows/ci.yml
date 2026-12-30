@@ -18,7 +18,8 @@ jobs:
           node-version: "22"
       - name: Syntax check (acorn diagnostics)
         run: |
-          npx --yes acorn@8 --ecma2022 --module worker.js > out_parse.txt 2>&1 || true
+          npm install --no-save acorn@8 >/dev/null 2>&1 || true
+          node scripts/syntaxdiag.mjs > out_parse.txt 2>&1 || true
       - name: Versions
         run: node -v && python3 --version && npx --version
       - name: Logic tests (quran data + node:sqlite)
